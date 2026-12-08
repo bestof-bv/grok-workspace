@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>VentIQ — Отчёт</title>
+<style>
+@page { size: A4; margin: 20mm; @bottom-center { content: "VentIQ · RPT · стр. " counter(page) " / " counter(pages); font-size: 8pt; color:#5B6B73; } }
+body { font-family: 'Inter', system-ui, sans-serif; color:#1A2024; font-size:10pt; line-height:1.5; margin:0; }
+h1 { color:#0B3D4F; font-size:28pt; margin:0 0 4mm; }
+h2 { color:#0B3D4F; font-size:14pt; border-bottom:2px solid #1B6B87; padding-bottom:2mm; margin:8mm 0 4mm; }
+.mono { font-family:'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+.kpi > div { background:#E3F1F6; border-radius:3mm; padding:3mm; }
+.kpi__label { font-size:8pt; color:#5B6B73; text-transform:uppercase; }
+.kpi__val { font-family:'IBM Plex Mono', monospace; font-size:16pt; font-weight:600; color:#0B3D4F; }
+table { width:100%; border-collapse:collapse; font-size:9pt; margin-top:3mm; }
+thead { background:#F2F5F7; } th,td { padding:2mm; border-bottom:1px solid #C9D3D8; text-align:left; }
+th { font-size:8.5pt; color:#5B6B73; }
+td.num,th.num { text-align:right; font-family:'IBM Plex Mono', monospace; }
+.pill { padding:1mm 2.5mm; border-radius:99px; font-size:8pt; }
+.pill--ok { color:#2E9E6B; background:rgba(46,158,107,.12); }
+.pill--warn { color:#E8A33D; background:rgba(232,163,61,.14); }
+.pill--bad { color:#D64545; background:rgba(214,69,69,.12); }
+.cover { padding:40mm 0; page-break-after:always; }
+.rule { height:3px; background:#1B6B87; width:60mm; margin:8mm 0; }
+dl { display:grid; grid-template-columns:40mm 1fr; gap:3mm 6mm; margin-top:20mm; }
+dt { color:#5B6B73; } dd { margin:0; font-weight:600; }
+</style></head><body>
+<div class="cover">
+  <div style="font-size:24pt; font-weight:700; color:#0B3D4F;"><span style="color:#FFB020">◉</span> VentIQ</div>
+  <h1>Отчёт о балансировке<br>систем вентиляции</h1>
+  <div class="rule"></div>
+  <dl>
+    <dt>Объект</dt><dd>Офис «Север», БЦ «Полюс», 3 этаж</dd>
+    <dt>Системы</dt><dd>В1, В2, В3, В4</dd>
+    <dt>№ отчёта</dt><dd class="mono">RPT-2026-0142</dd>
+    <dt>Дата</dt><dd>07.12.2026</dd>
+    <dt>Исполнитель</dt><dd>Иван Петров</dd>
+  </dl>
+</div>
+<h2>Резюме</h2>
+<div class="kpi">
+  <div><div class="kpi__label">Сбалансировано</div><div class="kpi__val">4/4</div></div>
+  <div><div class="kpi__label">Средн. Δ</div><div class="kpi__val">−2.4%</div></div>
+  <div><div class="kpi__label">Точек</div><div class="kpi__val">87</div></div>
+  <div><div class="kpi__label">Вне допуска</div><div class="kpi__val">5</div></div>
+</div>
+<h2>Результаты по точкам</h2>
+<table>
+  <thead><tr><th>ID</th><th>Помещение</th><th>Диффузор</th><th class="num">Проект</th><th class="num">Факт</th><th class="num">Δ %</th><th>Статус</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">01</td><td>101</td><td>Д-14</td><td class="num">420</td><td class="num">418</td><td class="num">−0.5%</td><td><span class="pill pill--ok">Норма</span></td></tr>
+    <tr><td class="mono">02</td><td>102</td><td>Д-15</td><td class="num">380</td><td class="num">392</td><td class="num">+3.2%</td><td><span class="pill pill--ok">Норма</span></td></tr>
+    <tr><td class="mono">08</td><td>108</td><td>Д-21</td><td class="num">450</td><td class="num">478</td><td class="num">+6.2%</td><td><span class="pill pill--warn">Пограничное</span></td></tr>
+    <tr><td class="mono">09</td><td>109</td><td>Д-22</td><td class="num">320</td><td class="num">245</td><td class="num">−23.4%</td><td><span class="pill pill--bad">Брак</span></td></tr>
+  </tbody>
+</table>
+<h2>Заключение</h2>
+<p>Системы В1–В4 введены в эксплуатацию и сбалансированы. Соответствует СП 60.13330.2020.</p>
+</body></html>

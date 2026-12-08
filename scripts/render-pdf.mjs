@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+const src = path.resolve('report/report.html');
+const out = path.resolve('report/report.pdf');
+const browser = await puppeteer.launch();
+const page = await browser.newPage();
+await page.goto(pathToFileURL(src).href, { waitUntil: 'networkidle0' });
+await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
+await browser.close();
+console.log(`✓ ${out}`);
